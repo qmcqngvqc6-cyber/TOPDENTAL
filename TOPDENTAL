@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TopDental</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #000, #1a1a1a);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+    position: fixed;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    text-align: center;
+    letter-spacing: 3px;
+    z-index: 1000;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle, #111, #000);
+    animation: fadeIn 2s ease;
+}
+
+.hero h1 {
+    font-size: 3em;
+    color: silver;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px silver; }
+    to { text-shadow: 0 0 25px white; }
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* CARDS */
+.container {
+    padding: 80px 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(192,192,192,0.3);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 600px;
+    backdrop-filter: blur(15px);
+    transition: all 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 0 25px silver;
+}
+
+.card h3 {
+    color: silver;
+}
+
+button {
+    background: linear-gradient(90deg, silver, white);
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid silver;
+}
+
+/* SCROLL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>TOPDENTAL</nav>
+
+<section class="hero">
+    <h1>Clínica Dental de Alta Estética</h1>
+</section>
+
+<div class="container">
+
+<div class="card reveal">
+<h3>Remoción de Caries</h3>
+<p>Eliminación precisa del tejido dañado para preservar la salud dental.</p>
+<button onclick="agendar('Remoción de Caries')">Agendar</button>
+</div>
+
+<div class="card reveal">
+<h3>Extracciones</h3>
+<p>Procedimientos seguros con tecnología moderna y mínima molestia.</p>
+<button onclick="agendar('Extracción')">Agendar</button>
+</div>
+
+<div class="card reveal">
+<h3>Limpiezas</h3>
+<p>Higiene profesional profunda para una sonrisa saludable.</p>
+<button onclick="agendar('Limpieza')">Agendar</button>
+</div>
+
+<div class="card reveal">
+<h3>Prótesis</h3>
+<p>Restauraciones diseñadas para funcionalidad y estética perfecta.</p>
+<button onclick="agendar('Prótesis')">Agendar</button>
+</div>
+
+<div class="card reveal">
+<h3>Incrustaciones</h3>
+<p>Soluciones duraderas para dientes dañados.</p>
+<button onclick="agendar('Incrustación')">Agendar</button>
+</div>
+
+<div class="card reveal">
+<h3>Coronas</h3>
+<p>Protección total para dientes debilitados.</p>
+<button onclick="agendar('Corona')">Agendar</button>
+</div>
+
+</div>
+
+<footer>
+📞 452 136 1424
+</footer>
+
+<!-- música elegante -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/02/23/audio_relax.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function agendar(tratamiento){
+let numero="524521361424";
+let msg="Hola, quiero agendar una cita para "+tratamiento+" en TopDental.";
+window.open("https://wa.me/"+numero+"?text="+encodeURIComponent(msg));
+}
+
+/* animación al hacer scroll */
+window.addEventListener("scroll", function(){
+let reveals=document.querySelectorAll(".reveal");
+for(let i=0;i<reveals.length;i++){
+let windowHeight=window.innerHeight;
+let elementTop=reveals[i].getBoundingClientRect().top;
+if(elementTop < windowHeight - 100){
+reveals[i].classList.add("active");
+}
+}
+});
+</script>
+
+</body>
+</html>
